@@ -1,0 +1,21 @@
+# Code checks shared by the calibration repositories (camera_robot_calibration.devtools).
+hardcoded:  # hidden defaults and numeric literals (adapted from the robot-rl-training check)
+  marker: runtime-default  # a line carrying '# runtime-default: <why>' may use a .get / getattr default
+  trivial: [0, 1, -1, 2, -2, 0.0, 1.0, -1.0, 2.0, 0.5, 100, 100.0, 1000, 1000.0]
+  option_args: []  # keyword defaults that are API switches, not tuning values
+  presentation_calls: [setContentsMargins, setSpacing, addSpacing, addStretch, setFixedWidth, setFixedHeight,
+                       setHorizontalSpacing, setVerticalSpacing, setPointSize, setDecimals, setRange,
+                       setSingleStep, addWidget, addLayout, setColumnCount, setRowCount, setSectionResizeMode,
+                       setItem, item, setColumnStretch, setRowStretch, setStretch, setStretchFactor, ljust,
+                       rjust]
+  presentation_keywords: [stretch, alignment]
+  skip_parts: [__pycache__, test, tests]
+
+emoji:  # characters that count as emojis (inclusive code point ranges) and the files that are checked
+  ranges: [[0x1F000, 0x1FAFF], [0x2600, 0x27BF], [0x2300, 0x23FF], [0x2B00, 0x2BFF], [0xFE0F, 0xFE0F],
+           [0x200D, 0x200D]]
+  suffixes: [.py, .yaml, .yml, .md, .sh, .xml, .cfg, .txt, .json, .qss]
+  skip_parts: [__pycache__, .git, build, install, log]
+
+agnostic:  # imports the core never makes: it runs without ROS, without a robot and without a camera driver
+  forbidden_imports: [rclpy, ament_index_python, pyrealsense2, PyQt5, PySide2, aperta]

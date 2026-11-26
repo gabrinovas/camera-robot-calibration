@@ -1,0 +1,10 @@
+# Intrinsic calibration of a camera (cv2.calibrateCameraExtended) and the checks of its quality.
+flags: [CALIB_FIX_K3]  # cv2.CALIB_* names: the distortion model and what stays fixed
+redetect_with_camera: true  # boards with markers: find the corners again with the first result
+max_view_rms_px: 1.5  # pictures that reproject worse are dropped and the camera is calibrated again, once
+std_warn_px: {fx: 5.0, fy: 5.0, cx: 5.0, cy: 5.0}  # standard deviations above which the result warns
+coverage:
+  grid: {columns: 6, rows: 4}  # cells of the picture the board points should reach
+  min_fraction: 0.6  # fraction of the cells with board points
+  on_failure: warn  # warn | fail
+termination: {max_iterations: 100, epsilon: 1.0e-12}

@@ -1,0 +1,14 @@
+# What a picture of the board needs to be used, per kind of calibration (pixels and degrees).
+hand_eye:  # board pose in each picture of a camera-robot calibration
+  min_points: 20  # board points (corners or circle centres) the view needs
+  min_markers: 4  # markers the view needs (boards with markers)
+  max_reprojection_rms_px: 3.0  # a view whose board pose reprojects worse than this is refused
+  warn_reprojection_rms_px: 1.0  # above this it is used, with a warning
+  min_tilt_deg: 15.0  # angle between the board normal and the ray to its centre: a more frontal view is refused
+intrinsic:  # board points in each picture of an intrinsic calibration
+  min_points: 12
+  min_markers: 6
+  min_pictures: 3  # pictures with enough points needed to calibrate
+pnp:  # refinement of a board pose (cv2.solvePnPRefineLM)
+  max_iterations: 30
+  epsilon: 1.0e-12

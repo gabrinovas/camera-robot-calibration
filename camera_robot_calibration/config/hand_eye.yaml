@@ -1,0 +1,32 @@
+# Camera-robot (hand-eye) calibration: checks of the data, solvers, refinement and reliability.
+checks:
+  min_pairs: 10  # views used, at least
+  min_pair_rotation_deg: 5.0  # relative motions that turn less do not count for the rotation checks
+  max_rotation_invariant_deg: 1.0  # |angle(robot motion) - angle(board motion)|: above it, a warning
+  pure_translation_max_deg: 0.5  # relative motions that turn less count as pure translations (scale check)
+  max_scale_error: 0.01  # |board scale - 1| above it: the board is not the size the dataset says
+  min_axis_spread: 0.05  # smallest / largest eigenvalue of the scatter of the motion axes
+  max_spread_mm: 3.0  # spread of the board pose in the tool frame (eye to hand) with the result
+  max_spread_deg: 0.3
+  exclude_outlier_views: true  # drop the views whose median rotation invariant is too large
+  outlier_invariant_deg: 1.5
+  max_excluded_fraction: 0.2  # never drop more than this fraction of the views
+  on_check_failure: warn  # warn | fail; an invalid transform always fails
+solvers:
+  initial: PARK  # closed form the refinement starts from (cv2.CALIB_HAND_EYE_<name>)
+  # closed forms reported to contrast the result. ANDREFF is left out: on the real data of ur5e/right
+  # (2026-11-26) its linear estimate of the translation was 60 mm away from the other methods
+  contrast: [HORAUD]
+  max_disagreement_mm: 2.0  # refinement against the initial closed form: above it, a warning
+  max_disagreement_deg: 0.2
+refine:  # scipy.optimize.least_squares on the reprojection of every board point of every view
+  loss: soft_l1
+  f_scale_px: 1.0
+  max_nfev: 400
+uncertainty:
+  leave_one_out: true  # predict every view from a calibration without it
+  plane_grid: {columns: 5, rows: 3}  # pixels of the picture whose error on the work plane is predicted
+  derivative_step: 1.0e-6  # step of the numerical derivatives (radians and meters)
+validation:  # what a valid rigid transform is
+  orthonormal_tolerance: 1.0e-6
+  determinant_tolerance: 1.0e-6

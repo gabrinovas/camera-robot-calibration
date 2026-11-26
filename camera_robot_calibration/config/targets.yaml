@@ -1,0 +1,27 @@
+# Board types the core knows. A board definition is {type: <type>, <fields of the type>} plus an optional name;
+# lengths are in meters and must be the ones measured on the printed board, not the nominal ones. Every dataset
+# keeps the full definition of its board.
+types:
+  charuco: [columns, rows, square_length_m, marker_length_m, dictionary]
+  chessboard: [inner_columns, inner_rows, square_length_m]
+  aruco_grid: [markers_x, markers_y, marker_length_m, marker_separation_m, dictionary, first_marker]
+  circles: [pattern, columns, rows, spacing_m]
+
+markers:  # boards with ArUco or AprilTag markers (charuco, aruco_grid)
+  corner_refinement: CORNER_REFINE_SUBPIX  # a cv2.aruco.CORNER_REFINE_* name
+  refine_detected: true  # recover missed markers with cv2.aruco.refineDetectedMarkers
+  interpolation_min_markers: 2  # markers next to a ChArUco corner needed to interpolate it
+
+chessboard:
+  flags: [CALIB_CB_EXHAUSTIVE, CALIB_CB_ACCURACY, CALIB_CB_NORMALIZE_IMAGE]  # cv2.CALIB_CB_* names
+
+circles:
+  patterns: {symmetric: CALIB_CB_SYMMETRIC_GRID, asymmetric: CALIB_CB_ASYMMETRIC_GRID}
+  radius_fraction: 0.25  # radius of a drawn circle, as a fraction of spacing_m
+  subpixel_bits: 4  # circles are drawn with centres to 1 / 2**subpixel_bits of a pixel
+  blob_detector:  # fields of cv2.SimpleBlobDetector_Params
+    filterByArea: true
+    minArea: 20.0
+    maxArea: 200000.0
+    filterByCircularity: true
+    minCircularity: 0.6

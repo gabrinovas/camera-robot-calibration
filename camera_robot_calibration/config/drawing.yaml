@@ -1,0 +1,9 @@
+# How a detection is drawn on a copy of the picture (BGR colours, pixels; axes in meters).
+points: {color: [0, 220, 0], radius_px: 5, thickness_px: 2}
+markers: {color: [255, 120, 0]}
+axes: {length_m: 0.03, thickness_px: 3}
+# Printable board images (make_board): white margin, a ruler to check the print and a label, all in meters
+board_image:
+  margin_m: 0.012
+  ruler: {length_m: 0.1, tick_m: 0.01, line_m: 0.0004, tick_length_m: 0.003, gap_m: 0.004}
+  label: {height_m: 0.003, gap_m: 0.003}

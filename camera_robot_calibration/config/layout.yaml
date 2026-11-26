@@ -1,0 +1,23 @@
+# Names of the files and folders of a calibration dataset: what a capture leaves and what a calibration
+# writes. A dataset is one folder with its manifest; where the datasets live is decided by who uses the core.
+manifest: capture.yaml
+folders: {pictures: pictures, robot_poses: robot_poses, board_poses: board_poses,
+          results: calibration_results, archive: archive}
+picture: 'image_{index:03d}.jpg'
+picture_patterns: ['image_*.jpg', 'image_*.png']
+picture_index: 'image_(\d+)'  # number of a picture: the robot pose with the same number goes with it
+pose: 'pose_{index:03d}'  # written as .yaml (what is read) and as .txt (one line)
+pose_pattern: 'pose_*.yaml'
+pairs_file: calibration_pairs.yaml  # every view of a hand-eye calibration, used or not (board_poses)
+detected_picture: '{name}_detected.jpg'  # copy of a picture with the detection drawn (board_poses)
+extrinsic: {result: camera_extrinsics.yaml, history: 'camera_extrinsics_{date}.yaml'}  # in results
+intrinsic: {result: camera_intrinsics.yaml, history: 'camera_intrinsics_{date}.yaml'}  # in the dataset
+date_format: '%Y-%m-%d %H:%M:%S'  # dates written inside the files
+history_date_format: '%Y-%m-%d_%H-%M-%S'  # dates in the names of the copies
+manifest_fields:  # what a manifest must say (capture.yaml); notes is free information
+  common: [kind, camera, board, created, notes]
+  camera: [name, serial, image_width, image_height]
+  hand_eye: [frames, eye_in_hand, work_plane_z_m, metadata]  # metadata is copied into the result
+  frames: [base, tool, camera]
+pose_fields: [index, timestamp, position, orientation]  # a pose file may also say its joints
+kinds: [hand_eye, intrinsic]

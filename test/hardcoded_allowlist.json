@@ -1,0 +1,12 @@
+{
+  "_doc": "Numeric literals allowed per file by test_rules.py: structural constants only, never tuning values. Keys are repr(value), values say why.",
+  "camera_robot_calibration/structure.py": {
+    "3": "a point, translation or rotation vector has three coordinates",
+    "4": "homogeneous transforms are 4 x 4; quaternions have four components; markers have four corners",
+    "6": "a pose is a rotation vector plus a translation",
+    "0.0254": "meters per inch, exact by definition"
+  },
+  "camera_robot_calibration/devtools/hardcoded_scan.py": {
+    "3": "getattr(obj, name, default) has three arguments"
+  }
+}
