@@ -40,6 +40,10 @@ def test_the_camera_is_found_and_the_result_says_its_quality(tmp_path):
         assert abs(found - true) < 3.0
     report = intrinsic_quality.quality(solution)
     assert 0.0 < report['coverage'] <= 1.0 and set(report['std_px']) == {'fx', 'fy', 'cx', 'cy'}
+    names = [item['name'] for item in report['checks']]
+    assert names[-1] == 'Coverage of the picture' and len(names) == len(report['std_px']) + 1
+    assert len(report['warnings']) == len([item for item in report['checks']
+                                           if not item['passed']])
 
 
 def test_the_result_is_written_in_use_and_dated_and_read_back(tmp_path):

@@ -7,6 +7,10 @@
 """Text reports of the command-line tools: what a calibration gave and how far to trust it."""
 
 
+PASSED, NOT_PASSED = 'OK', 'WARNING'
+STATE_WIDTH = len(NOT_PASSED)
+
+
 def _pose(content):
     translation, euler = content['translation'], content['rotation_euler_deg']
     return (f"x {translation['x']:.4f}  y {translation['y']:.4f}  z {translation['z']:.4f} m;  "
@@ -15,6 +19,15 @@ def _pose(content):
 
 def _optional(value, text):
     return 'not available' if value is None else text.format(**value)
+
+
+def check_lines(quality):
+    """Return one line per check of a quality section (results saved before checks have none)."""
+    if 'checks' not in quality:
+        return []
+    return ['Checks:'] + [f"  {PASSED if item['passed'] else NOT_PASSED:<{STATE_WIDTH}} "
+                          f"{item['name']}: {item['value']} ({item['limit']})"
+                          for item in quality['checks']]
 
 
 def hand_eye_lines(content, previous):
@@ -39,6 +52,7 @@ def hand_eye_lines(content, previous):
                                                      'mean {mean:.2f}, max {max:.2f} mm'),
              'Leave one out: ' + _optional(quality['leave_one_out_rms_px'],
                                            'mean {mean:.3f}, max {max:.3f} px')]
+    lines += check_lines(quality)
     for method, solution in content['solutions']['closed_forms'].items():
         lines.append(f"  {method}: {solution['difference_mm']:.2f} mm / "
                      f"{solution['difference_deg']:.3f} deg from the result")
@@ -64,5 +78,6 @@ def intrinsic_lines(result):
               f'pictures; coverage {quality["coverage"]:.0%}',
               'Std: ' + ', '.join(f'{name} {value:.2f}' for name, value in
                                   quality['std_px'].items()) + ' px']
+    lines += check_lines(quality)
     lines += [f'  {name}: {why}' for name, why in quality['refused'].items()]
     return lines

@@ -22,10 +22,11 @@ def solutions_of(report):
 
 
 def quality_of(report):
-    """Return the quality section: status, warnings, consistency, scale and reliability."""
+    """Return the quality section: status, warnings, checks, consistency, scale, reliability."""
     loo = report['leave_one_out_px']
     return {
         'status': report['status'], 'warnings': list(report['warnings']),
+        'checks': list(report['checks']),
         'reprojection_rms_px': float(report['rms_px']),
         'board_spread_mm': report['spread_mm'], 'board_spread_deg': report['spread_deg'],
         'rotation_invariant_deg': _floats(report['invariant']),

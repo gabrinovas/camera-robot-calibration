@@ -46,8 +46,11 @@ Nothing is ever deleted silently:
 - the metadata of the manifest, at the top level (a key that clashes with a key of the result fails);
 - the board and the intrinsics used;
 - the solution and the closed forms with their differences;
-- the quality section: warnings, reprojection RMS, consistency, scale, motion, sigma, work-plane error and
-  leave-one-out;
+- the quality section: status, warnings, checks, reprojection RMS, consistency, scale, motion, sigma,
+  work-plane error and leave-one-out. Each check (`checks`) says its `name`, the `value` found, its `limit`
+  (both as text) and whether it `passed`; the warnings are the texts of the checks that did not pass, then the
+  notes of single views. Sigma, work-plane error and leave-one-out are predictions of the fit, so they have no
+  limit and are not checks. Results saved before 2026-11-27 have no `checks`;
 - every view: used, excluded or refused, with the reason.
 
 Each result is written twice: as the result in use and as a dated copy. Before the result in use is replaced, it
@@ -58,7 +61,8 @@ gets a dated copy of its own if it has none, and a dated copy is never written o
 The result (`camera_intrinsics.yaml`, in use and dated, in the folder of the camera unit) says:
 - the camera matrix, the distortion and the image size;
 - the reprojection error, the dates and the board;
-- the quality;
+- the quality: status, warnings and checks (the standard deviations of fx, fy, cx and cy, and the coverage of
+  the picture), as in camera-robot results;
 - `source`: `calibration`, or `factory` for the values a camera stores. Factory values have no board and no
   reprojection error.
 
