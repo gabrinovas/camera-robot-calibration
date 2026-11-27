@@ -78,3 +78,12 @@ def test_a_board_is_printed_to_exact_scale(tmp_path):
     columns = dataset_synthetic.CHARUCO['columns']
     expected = columns * round(0.02 * dpi / 0.0254) + 2 * round(0.012 * dpi / 0.0254)
     assert image.size[0] == expected and round(image.info['dpi'][0]) == dpi
+
+
+def test_a_board_of_a_catalogue_is_printed_as_a_flat_one(tmp_path):
+    flat, catalogue = tmp_path / 'flat.yaml', tmp_path / 'catalogue.yaml'
+    flat.write_text(yaml.safe_dump({'boards': {'test': dataset_synthetic.CHARUCO}}))
+    catalogue.write_text(yaml.safe_dump({'boards': {'test': {
+        'definition': dataset_synthetic.CHARUCO, 'measured': False, 'files': []}}}))
+    assert make_board.definition_of(str(catalogue), 'test') == \
+        make_board.definition_of(str(flat), 'test')

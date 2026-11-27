@@ -9,7 +9,8 @@ make_board: a board of a boards file drawn to exact scale, as PNG or PDF.
 
     make_board <boards file> <name> --dpi <dots per inch> --output <file.png | file.pdf>
 
-The boards file has a 'boards' mapping of names to definitions. Below the board come a 100 mm
+The boards file has a 'boards' mapping of names to definitions, or to entries that keep the
+definition under 'definition' (as a board catalogue does). Below the board come a 100 mm
 ruler and its definition: print at 100 % (no "fit to page") and check the ruler with a caliper.
 """
 
@@ -26,6 +27,7 @@ from PIL import Image
 import yaml
 
 PDF = '.pdf'
+DEFINITION = 'definition'
 BLACK = 0
 
 
@@ -46,7 +48,9 @@ def definition_of(path, name):
     boards = content['boards'] if isinstance(content, dict) and 'boards' in content else None
     if not isinstance(boards, dict) or name not in boards:
         raise ConfigError(f"[Fail-Fast] '{path}' has no board called '{name}'")
-    return dict(boards[name], name=name)
+    entry = boards[name]
+    # a catalogue entry may keep the definition under 'definition', beside what it says of it
+    return dict(entry[DEFINITION] if DEFINITION in entry else entry, name=name)
 
 
 def ruler_and_label(width_px, pixels_per_meter, text):
